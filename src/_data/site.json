@@ -69,7 +69,7 @@
   "phone": "+38 (044) 000-00-00",
   "district": "Деснянський район м. Києва",
   "url": "https://school312.kiev.ua",
-  "demoBanner": true,
+  "demoBanner": false,
   "hours": "Пн–Пт, 8:00–18:00",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B8%D1%97%D0%B2%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D0%B0%D1%88%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%2C%2012",
   "address": "вул. Каштанова, 12, Київ",
