@@ -1,0 +1,1 @@
+<ul class="docs">{% for d in docs %}<li><a href="{{ d.pdf or d.link or '#' }}"{% if d.pdf %} target="_blank" rel="noopener"{% endif %}><svg><use href="#i-doc"/></svg><span class="dl">{{ d.title }}</span><em>{% if d.pdf %}PDF{% elif d.link %}Сторінка{% else %}скоро{% endif %}{% if d.updated %} · {{ d.updated | uaDate }}{% endif %}</em></a></li>{% endfor %}</ul>

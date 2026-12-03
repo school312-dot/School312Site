@@ -1,0 +1,32 @@
+---
+layout: inner.njk
+title: Про школу
+section: /pro-shkolu/
+lead: Хто ми, хто працює з дітьми і чим пишається школа.
+subnav: [["Візитка школи","vizytka"],["Адміністрація","administratsiia"],["Педагогічний колектив","kolektyv"],["Наші досягнення","dosiahnennia"],["Фотогалерея","fotohalereia"]]
+---
+<section class="psec" id="vizytka">
+  <h2>Візитка школи</h2>
+  <div class="md">{{ texts.vizytka | md | safe }}</div>
+  <dl class="facts-list">
+    <div><dt>Повна назва</dt><dd>{{ site.fullName }}</dd></div>
+    <div><dt>Адреса</dt><dd>{{ site.address }}</dd></div>
+    {% for f in site.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+  </dl>
+</section>
+<section class="psec" id="administratsiia">
+  <h2>Адміністрація</h2>
+  <div class="people">{% for p in staff.admin %}{% include "person.njk" %}{% endfor %}</div>
+</section>
+<section class="psec" id="kolektyv">
+  <h2>Педагогічний колектив</h2>
+  <div class="people people-sm">{% for p in staff.team %}{% include "person.njk" %}{% endfor %}</div>
+</section>
+<section class="psec" id="dosiahnennia">
+  <h2>Наші досягнення</h2>
+  <ul class="timeline">{% for a in achievements.items %}<li><time>{{ a.year }}</time><div><b>{{ a.title }}</b><p>{{ a.text }}</p></div></li>{% endfor %}</ul>
+</section>
+<section class="psec" id="fotohalereia">
+  <h2>Фотогалерея</h2>
+  <div class="gallery">{% for g in gallery.items %}<div class="gph {{ ['', 'sky', 'sun'][loop.index0 % 3] }}">{% if g.image %}<img src="{{ g.image }}" alt="{{ g.title }}">{% else %}<svg><use href="#i-img"/></svg><span>{{ g.title }}</span>{% endif %}</div>{% endfor %}</div>
+</section>

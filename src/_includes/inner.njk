@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Навігація"><a href="/">Головна</a><span>/</span>{% if parent %}<a href="{{ parent[1] }}">{{ parent[0] }}</a><span>/</span>{% endif %}<span>{{ title }}</span></nav>
+  <h1>{{ heading or title }}</h1>
+  {% if lead %}<p>{{ lead }}</p>{% endif %}
+</div></div>
+<div class="wrap page">
+  <aside class="subnav" aria-label="Розділи сторінки">
+    {% for s in subnav %}<a href="#{{ s[1] }}" data-sub="{{ s[1] }}">{{ s[0] }}</a>{% endfor %}
+  </aside>
+  <div class="content">
+{{ content | safe }}
+  </div>
+</div>

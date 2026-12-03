@@ -1,0 +1,1 @@
+<div class="person"><div class="avatar">{% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}">{% else %}<svg><use href="#i-family"/></svg>{% endif %}</div><b>{{ p.name }}</b><span>{{ p.role }}</span>{% if p.category %}<small>{{ p.category }}</small>{% endif %}{% if p.hours %}<small>{{ p.hours }}</small>{% endif %}</div>

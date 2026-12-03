@@ -1,0 +1,79 @@
+---
+layout: base.njk
+title: Початкова школа №312
+---
+<section class="hero">
+  {% if site.heroImage %}<img class="hero-photo" src="{{ site.heroImage }}" alt="" style="object-fit:cover">{% else %}
+  <svg class="hero-photo" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#e9f7fd"/></linearGradient>
+      <pattern id="win" width="46" height="58" patternUnits="userSpaceOnUse" x="250" y="150"><rect x="8" y="8" width="28" height="38" rx="3" fill="#bfe6f5"/><rect x="21" y="8" width="2" height="38" fill="#f7fbfc"/></pattern>
+    </defs>
+    <rect width="1200" height="420" fill="url(#skyg)"/>
+    <circle cx="1010" cy="80" r="46" fill="#ffd277" opacity=".9"/>
+    <rect x="230" y="140" width="740" height="260" fill="#f7fbfc"/>
+    <rect x="230" y="140" width="740" height="260" fill="url(#win)"/>
+    <rect x="220" y="126" width="760" height="18" fill="#0e9f9b"/>
+    <rect x="540" y="100" width="120" height="40" fill="#0e9f9b"/>
+    <text x="600" y="129" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="26" fill="#ffffff">312</text>
+    <rect x="566" y="320" width="68" height="80" rx="4" fill="#2b8ce0"/>
+    <g fill="#5cc38a"><circle cx="150" cy="250" r="90"/><circle cx="90" cy="300" r="70"/><circle cx="1060" cy="260" r="95"/><circle cx="1140" cy="300" r="70"/></g>
+    <g fill="#3aa874"><circle cx="200" cy="320" r="60"/><circle cx="1010" cy="330" r="55"/></g>
+    <rect x="0" y="392" width="1200" height="28" fill="#8fd6a8"/>
+  </svg>{% endif %}
+  <div class="wrap">
+    <div class="kicker">{{ site.heroKicker }}</div>
+    <h1>{{ site.heroTitle }}</h1>
+    <p class="lead">{{ site.heroLead }}</p>
+    <div class="cta">
+      <a class="btn btn-sun" href="/batkam/#vstup"><svg width="18" height="18"><use href="#i-bag"/></svg>Вступ до 1 класу</a>
+      <a class="btn btn-ghost" href="/osvitnij-proces/#rozklad"><svg width="18" height="18"><use href="#i-cal"/></svg>Розклад уроків</a>
+    </div>
+  </div>
+</section>
+
+{% if site.alert.show %}
+<div class="wrap" style="padding-block: 22px 0">
+  <div class="alert" role="note">
+    <svg><use href="#i-shield"/></svg>
+    <p><b>{{ site.alert.title }}</b> {{ site.alert.text }}</p>
+    <a href="/bezpeka/#ukryttia">Безпечне укриття →</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="wrap three">
+  <section class="colbox" aria-labelledby="h-ann">
+    <h2 class="col-title" id="h-ann">Оголошення</h2>
+    {% for p in collections.news | byCategory("Оголошення") | take(3) %}
+    <article class="item"><h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3><time class="date" datetime="{{ p.date | isoDate }}">{{ p.date | uaDate }}</time><p>{{ p.data.summary }}</p><a class="more" href="{{ p.url }}">Детальніше</a></article>
+    {% else %}<p class="note">Оголошень поки немає.</p>{% endfor %}
+  </section>
+
+  <section class="colbox news-col" aria-labelledby="h-news">
+    <h2 class="col-title" id="h-news">Новини</h2>
+    {% for p in collections.news | byCategory("Оголошення", true) | take(3) %}
+    <article class="item news-item"><div class="thumb {{ ['', 'sun', 'sky'][loop.index0 % 3] }}">{% if p.data.image %}<img src="{{ p.data.image }}" alt="">{% else %}<svg><use href="#i-img"/></svg>{% endif %}</div><div><h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3><time class="date" datetime="{{ p.date | isoDate }}">{{ p.date | uaDate }}</time><p>{{ p.data.summary }}</p><a class="more" href="{{ p.url }}">Читати далі</a></div></article>
+    {% endfor %}
+    <a class="more all" href="/novyny/">Усі новини →</a>
+  </section>
+
+  <aside class="side" aria-label="Швидкі посилання">
+    <form class="search" role="search" action="https://www.google.com/search" target="_blank"><input id="q" name="q" type="search" placeholder="Пошук по сайту" aria-label="Пошук по сайту"><input type="hidden" name="as_sitesearch" value="school312.kiev.ua"><button type="submit" aria-label="Шукати"><svg><use href="#i-search"/></svg></button></form>
+    <a class="tile t-green" href="/osvitnij-proces/#rozklad"><b>Розклад</b><small>Уроки, дзвінки, гуртки</small><svg><use href="#i-cal"/></svg></a>
+    <a class="tile t-orange" href="/pro-shkolu/#fotohalereia"><b>Фотогалерея</b><small>Життя школи у фото</small><svg><use href="#i-img"/></svg></a>
+    <a class="tile t-yellow" href="/pro-shkolu/#kolektyv"><b>Колектив</b><small>Наші вчителі та вихователі</small><svg><use href="#i-family"/></svg></a>
+    <a class="tile t-blue" href="/batkam/#vstup"><b>Вступ</b><small>Запис до 1 класу</small><svg><use href="#i-bag"/></svg></a>
+    <a class="tile t-brown" href="/prozorist/"><b>Публічна інформація</b><small>Документи за ст. 30 ЗУ «Про освіту»</small><svg><use href="#i-doc"/></svg></a>
+    <a class="banner" href="/bezpeka/#punkt"><b>{{ site.banner.title }}</b><span>{{ site.banner.text }}</span></a>
+  </aside>
+</div>
+
+<section class="pupils">
+  <div class="wrap">
+    <h2>У {{ site.pupils.year }} навчальному році в школі навчається {{ site.pupils.total }} учнів</h2>
+    <div class="grades">
+      {% for g in site.pupils.grades %}<div class="grade"><b>{{ g.grade }}</b><span>{{ g.pupils }} учнів · {{ g.classes }} класи</span></div>{% endfor %}
+    </div>
+  </div>
+</section>

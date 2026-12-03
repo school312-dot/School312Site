@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+[build.environment]
+  NODE_VERSION = "22"
+
+# Старий домен school312.kiev.ua → новий school312.kyiv.ua
+[[redirects]]
+  from = "https://school312.kiev.ua/*"
+  to = "https://school312.kyiv.ua/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.school312.kiev.ua/*"
+  to = "https://school312.kyiv.ua/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://school312.kiev.ua/*"
+  to = "https://school312.kyiv.ua/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.school312.kiev.ua/*"
+  to = "https://school312.kyiv.ua/:splat"
+  status = 301
+  force = true

@@ -1,0 +1,32 @@
+---
+layout: inner.njk
+title: Контакти
+section: /kontakty/
+lead: Як зв'язатися зі школою і як до нас дістатися.
+subnav: [["Адреса та як дістатися","adresa"],["Звернення громадян","zvernennia"]]
+---
+<section class="psec" id="adresa">
+  <h2>Адреса та як дістатися</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-line"><svg><use href="#i-pin"/></svg><span>{{ site.addressFull }}</span></div>
+      <div class="contact-line"><svg><use href="#i-phone"/></svg><span>{{ site.phone }}</span></div>
+      <div class="contact-line"><svg><use href="#i-mail"/></svg><span>{{ site.email }}</span></div>
+      <div class="contact-line"><svg><use href="#i-clock"/></svg><span>{{ site.hours }}</span></div>
+      <p class="note">{{ site.transport }}</p>
+    </div>
+    <a class="map" href="{{ site.mapUrl }}" target="_blank" rel="noopener">Відкрити школу на карті Google</a>
+  </div>
+</section>
+<section class="psec" id="zvernennia">
+  <h2>Звернення громадян</h2>
+  <p>Напишіть запитання або пропозицію. Відповідь надійде на вказану пошту.</p>
+  <form class="form" name="zvernennia" method="POST" data-netlify="true" action="/dyakuyemo/">
+    <input type="hidden" name="form-name" value="zvernennia">
+    <div class="frow"><label for="f-name">Ім'я та прізвище</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="frow"><label for="f-mail">Електронна пошта</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+    <div class="frow full"><label for="f-topic">Тема</label><select id="f-topic" name="topic"><option>Загальне питання</option><option>Вступ до 1 класу</option><option>Харчування</option><option>Скарга або пропозиція</option></select></div>
+    <div class="frow full"><label for="f-msg">Повідомлення</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+    <div class="frow full"><button class="btn btn-sun" type="submit">Надіслати</button></div>
+  </form>
+</section>

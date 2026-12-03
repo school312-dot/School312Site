@@ -1,0 +1,20 @@
+---
+layout: base.njk
+section: /pro-shkolu/
+---
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Навігація"><a href="/">Головна</a><span>/</span><a href="/novyny/">Новини</a><span>/</span><span>{{ title }}</span></nav>
+  <h1>{{ title }}</h1>
+  <div class="meta"><span class="chip {{ category | chipClass }}">{{ category }}</span><time datetime="{{ page.date | isoDate }}">{{ page.date | uaDate }}</time></div>
+</div></div>
+<div class="wrap page article-page">
+  <article class="content article">
+    {% if image %}<div class="photo big"><img src="{{ image }}" alt="{{ title }}"></div>{% endif %}
+    <div class="md">{{ content | safe }}</div>
+    <a class="more" href="/novyny/">← До всіх новин</a>
+  </article>
+  <aside class="side-news">
+    <h2 class="col-title">Інші новини</h2>
+    {% for p in collections.news | take(5) %}{% if p.url != page.url %}<a class="item" href="{{ p.url }}"><b>{{ p.data.title }}</b><span class="note">{{ p.date | uaDate }}</span></a>{% endif %}{% endfor %}
+  </aside>
+</div>

@@ -1,0 +1,27 @@
+---
+layout: inner.njk
+title: Батькам
+section: /batkam/
+lead: Вступ до 1 класу, харчування, група подовженого дня і відповіді на часті запитання.
+subnav: [["Вступ до 1 класу","vstup"],["Харчування","kharchuvannia"],["Група подовженого дня","hpd"],["Поради батькам","porady"],["Часті запитання","faq"]]
+---
+<section class="psec" id="vstup">
+  <h2>Вступ до 1 класу</h2>
+  <div class="md">{{ texts.admission | md | safe }}</div>
+  <ol class="steps">
+    <li><b>Подайте заяву</b><span>Особисто в школі або онлайн, якщо такий спосіб діє в Києві цього року.</span></li>
+    <li><b>Додайте документи</b><span>Перелік нижче. Оригінали покажіть під час подання.</span></li>
+    <li><b>Перевірте списки</b><span>Списки зарахованих дітей школа публікує на сайті й на дошці оголошень.</span></li>
+    <li><b>Прийдіть на зустріч</b><span>Знайомство з учителем і збори для батьків першокласників.</span></li>
+  </ol>
+  <h3>Документи</h3>
+  <div class="md">{{ texts.admissionDocs | md | safe }}</div>
+  <div class="cta"><a class="btn btn-sun" href="/prozorist/#st30"><svg width="18" height="18"><use href="#i-doc"/></svg>Правила прийому</a><a class="btn btn-ghost" href="/prozorist/#st30">Територія обслуговування</a></div>
+</section>
+<section class="psec" id="kharchuvannia"><h2>Харчування</h2><div class="md">{{ texts.food | md | safe }}</div></section>
+<section class="psec" id="hpd"><h2>Група подовженого дня</h2><div class="md">{{ texts.gpd | md | safe }}</div></section>
+<section class="psec" id="porady"><h2>Поради батькам</h2><div class="md">{{ texts.tips | md | safe }}</div></section>
+<section class="psec" id="faq">
+  <h2>Часті запитання</h2>
+  <div class="faq">{% for f in faq.items %}<details><summary>{{ f.q }}</summary><div class="md" style="padding:12px 16px 16px">{{ f.a | md | safe }}</div></details>{% endfor %}</div>
+</section>

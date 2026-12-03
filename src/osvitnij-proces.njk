@@ -1,0 +1,41 @@
+---
+layout: inner.njk
+title: Освітній процес
+section: /osvitnij-proces/
+lead: Розклад, освітня програма, інклюзивне навчання та гуртки.
+subnav: [["Розклад уроків","rozklad"],["Розклад дзвінків","dzvinky"],["Освітня програма","programa"],["Інклюзивна освіта","inkliuziia"],["Гуртки та позашкілля","hurtky"]]
+---
+<section class="psec" id="rozklad">
+  <h2>Розклад уроків</h2>
+  <p class="note">Оновлено: {{ schedule.updated | uaDate }}. Оберіть клас, щоб побачити розклад.</p>
+  <div class="seg" role="tablist" aria-label="Клас">{% for c in schedule.classes %}<button type="button" data-cls="{{ loop.index0 }}"{% if loop.first %} class="on"{% endif %}>{{ c.name }}</button>{% endfor %}</div>
+  {% for c in schedule.classes %}
+  <div class="tbl-wrap cls-table" data-cls="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}><table class="tbl">
+    <thead><tr><th>№</th><th>Понеділок</th><th>Вівторок</th><th>Середа</th><th>Четвер</th><th>П'ятниця</th></tr></thead>
+    <tbody>{% for r in c.rows %}<tr><td>{{ loop.index }}</td><td>{{ r.mon }}</td><td>{{ r.tue }}</td><td>{{ r.wed }}</td><td>{{ r.thu }}</td><td>{{ r.fri }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endfor %}
+  {% if schedule.note %}<p class="note">{{ schedule.note }}</p>{% endif %}
+</section>
+<section class="psec" id="dzvinky">
+  <h2>Розклад дзвінків</h2>
+  <div class="tbl-wrap"><table class="tbl tbl-narrow">
+    <thead><tr><th>Урок</th><th>1 клас</th><th>2–4 класи</th></tr></thead>
+    <tbody>{% for b in schedule.bells %}<tr><td>{{ b.n }}</td><td>{{ b.first }}</td><td>{{ b.others }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="psec" id="programa">
+  <h2>Освітня програма</h2>
+  <div class="md">{{ texts.program | md | safe }}</div>
+</section>
+<section class="psec" id="inkliuziia">
+  <h2>Інклюзивна освіта</h2>
+  <div class="md">{{ texts.inclusive | md | safe }}</div>
+</section>
+<section class="psec" id="hurtky">
+  <h2>Гуртки та позашкілля</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Гурток</th><th>Для кого</th><th>Коли</th><th>Керівник</th></tr></thead>
+    <tbody>{% for c in clubs.items %}<tr><td>{{ c.name }}</td><td>{{ c.who }}</td><td>{{ c.when }}</td><td>{{ c.teacher }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>

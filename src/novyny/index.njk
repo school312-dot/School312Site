@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Новини та оголошення
+section: /pro-shkolu/
+permalink: "/novyny/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}"
+pagination:
+  data: collections.news
+  size: 12
+  alias: posts
+eleventyExcludeFromCollections: true
+---
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Навігація"><a href="/">Головна</a><span>/</span><span>Новини</span></nav>
+  <h1>Новини та оголошення</h1>
+  <p>Події, свята та важливі оголошення для батьків.</p>
+</div></div>
+<div class="wrap">
+  <div class="filters" role="group" aria-label="Фільтр">
+    <button type="button" class="on" data-f="all">Усі</button><button type="button" data-f="Життя школи">Життя школи</button><button type="button" data-f="Оголошення">Оголошення</button><button type="button" data-f="Вступ">Вступ</button>
+  </div>
+  <div class="news-grid">
+    {% for p in posts %}
+    <a class="ncard" data-c="{{ p.data.category }}" href="{{ p.url }}"><div class="photo {{ ['', 'sun', 'sky'][loop.index0 % 3] }}">{% if p.data.image %}<img src="{{ p.data.image }}" alt="">{% else %}<svg><use href="#i-img"/></svg>{% endif %}</div><div class="body"><div class="meta"><span class="chip {{ p.data.category | chipClass }}">{{ p.data.category }}</span><time datetime="{{ p.date | isoDate }}">{{ p.date | uaDate }}</time></div><h3>{{ p.data.title }}</h3><p>{{ p.data.summary }}</p></div></a>
+    {% endfor %}
+  </div>
+  {% if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Сторінки">{% for href in pagination.hrefs %}{% if loop.index0 == pagination.pageNumber %}<span class="on">{{ loop.index }}</span>{% else %}<a href="{{ href }}">{{ loop.index }}</a>{% endif %}{% endfor %}</nav>
+  {% else %}<div style="height:48px"></div>{% endif %}
+</div>

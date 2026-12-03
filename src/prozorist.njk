@@ -1,0 +1,18 @@
+---
+layout: inner.njk
+title: Прозорість
+heading: Прозорість та інформаційна відкритість
+section: /prozorist/
+lead: Документи, які школа публікує відповідно до ст. 30 Закону України «Про освіту».
+subnav: [["Інформація за ст. 30","st30"],["Установчі документи","ustanovchi"],["Звіти","zvity"],["Фінансова звітність","finansy"]]
+---
+<section class="psec" id="st30">
+  <h2>Інформація відповідно до ст. 30 ЗУ «Про освіту»</h2>
+  <div class="tbl-wrap"><table class="tbl doc-tbl">
+    <thead><tr><th>Документ</th><th>Оновлено</th><th></th></tr></thead>
+    <tbody>{% for d in documents.art30 %}<tr><td>{{ d.title }}</td><td>{{ d.updated | uaDate if d.updated else "—" }}</td><td>{% if d.pdf %}<a href="{{ d.pdf }}" target="_blank" rel="noopener">PDF</a>{% elif d.link %}<a href="{{ d.link }}">Сторінка</a>{% else %}<span class="note">скоро</span>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="psec" id="ustanovchi"><h2>Установчі документи</h2>{% set docs = documents.founding %}{% include "doclist.njk" %}</section>
+<section class="psec" id="zvity"><h2>Звіти</h2>{% set docs = documents.reports %}{% include "doclist.njk" %}</section>
+<section class="psec" id="finansy"><h2>Фінансова звітність</h2>{% set docs = documents.finance %}{% include "doclist.njk" %}</section>

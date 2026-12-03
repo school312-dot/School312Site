@@ -1,0 +1,16 @@
+---
+layout: inner.njk
+title: Безпека і підтримка
+section: /bezpeka/
+lead: Укриття, пункт незламності, психологічна служба і протидія булінгу.
+subnav: [["Безпечне укриття","ukryttia"],["Пункт незламності","punkt"],["Кабінет психолога","psykholoh"],["Протидія булінгу","bulinh"]]
+---
+<section class="psec" id="ukryttia"><h2>Безпечне укриття</h2><div class="md">{{ texts.shelter | md | safe }}</div></section>
+<section class="psec" id="punkt"><h2>Пункт незламності</h2><div class="md">{{ texts.point | md | safe }}</div></section>
+<section class="psec" id="psykholoh">
+  <h2>Кабінет психолога</h2>
+  {% set ps = staff.psychologist %}
+  <div class="person person-row"><div class="avatar">{% if ps.photo %}<img src="{{ ps.photo }}" alt="{{ ps.name }}">{% else %}<svg><use href="#i-family"/></svg>{% endif %}</div><div><b>{{ ps.name }}</b><span>Практичний психолог</span><small>{{ ps.hours }}{% if ps.room %}, кабінет {{ ps.room }}{% endif %}</small></div></div>
+  <div class="md">{{ texts.psych | md | safe }}</div>
+</section>
+<section class="psec" id="bulinh"><h2>Протидія булінгу</h2><div class="md">{{ texts.bullying | md | safe }}</div></section>

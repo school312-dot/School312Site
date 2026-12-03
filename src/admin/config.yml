@@ -1,0 +1,301 @@
+# Адмінка сайту школи (Decap CMS). Відкривається за адресою /admin/
+#
+# Вхід через GitHub (OAuth через Netlify: Site configuration → Access & security → OAuth).
+backend:
+  name: github
+  repo: school312-dot/School312Site
+  branch: main
+  commit_messages:
+    create: "Додано: {{collection}} «{{slug}}»"
+    update: "Змінено: {{collection}} «{{slug}}»"
+    delete: "Видалено: {{collection}} «{{slug}}»"
+    uploadMedia: "Завантажено файл {{path}}"
+    deleteMedia: "Видалено файл {{path}}"
+
+# Для перевірки на своєму комп'ютері: npm run cms + npm start, потім http://localhost:8080/admin/
+local_backend: true
+
+locale: uk
+site_url: https://school312.kiev.ua
+display_url: https://school312.kiev.ua
+logo_url: /assets/logo.svg
+media_folder: src/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------- Новини ----------
+  - name: news
+    label: Новини та оголошення
+    label_singular: Новину
+    description: Новини з'являються на головній і на сторінці «Новини». Оголошення показуються в лівій колонці головної.
+    folder: src/novyny
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD.MM.YYYY')}}"
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - { label: Дата, name: date, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Розділ, name: category, widget: select, options: ["Життя школи", "Оголошення", "Вступ"], default: "Життя школи" }
+      - { label: Головне фото, name: image, widget: image, required: false, hint: "Горизонтальне фото. Можна залишити порожнім." }
+      - { label: Короткий опис, name: summary, widget: text, hint: "Два-три речення для картки новини." }
+      - { label: Текст новини, name: body, widget: markdown }
+
+  # ---------- Документи (Прозорість) ----------
+  - name: prozorist
+    label: Документи (Прозорість)
+    files:
+      - name: all
+        label: Усі документи
+        file: src/_data/documents.json
+        fields:
+          - label: Інформація за ст. 30 ЗУ «Про освіту»
+            name: art30
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Назва документа, name: title, widget: string }
+              - { label: Дата оновлення, name: updated, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Файл (PDF), name: pdf, widget: file, required: false, media_folder: /src/uploads/docs, public_folder: /uploads/docs }
+              - { label: Або посилання на сторінку сайту, name: link, widget: string, required: false, hint: "Наприклад /osvitnij-proces/#programa" }
+          - label: Установчі документи
+            name: founding
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Назва документа, name: title, widget: string }
+              - { label: Дата оновлення, name: updated, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Файл (PDF), name: pdf, widget: file, required: false, media_folder: /src/uploads/docs, public_folder: /uploads/docs }
+              - { label: Або посилання на сторінку сайту, name: link, widget: string, required: false, hint: "Наприклад /osvitnij-proces/#programa" }
+          - label: Звіти
+            name: reports
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Назва документа, name: title, widget: string }
+              - { label: Дата оновлення, name: updated, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Файл (PDF), name: pdf, widget: file, required: false, media_folder: /src/uploads/docs, public_folder: /uploads/docs }
+              - { label: Або посилання на сторінку сайту, name: link, widget: string, required: false, hint: "Наприклад /osvitnij-proces/#programa" }
+          - label: Фінансова звітність
+            name: finance
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Назва документа, name: title, widget: string }
+              - { label: Дата оновлення, name: updated, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Файл (PDF), name: pdf, widget: file, required: false, media_folder: /src/uploads/docs, public_folder: /uploads/docs }
+              - { label: Або посилання на сторінку сайту, name: link, widget: string, required: false, hint: "Наприклад /osvitnij-proces/#programa" }
+
+  # ---------- Розклад і гуртки ----------
+  - name: schedule
+    label: Розклад і гуртки
+    files:
+      - name: schedule
+        label: Розклад уроків і дзвінків
+        file: src/_data/schedule.json
+        fields:
+          - { label: Дата оновлення, name: updated, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD" }
+          - { label: Примітка під розкладом, name: note, widget: string, required: false }
+          - label: Класи
+            name: classes
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Клас, name: name, widget: string, hint: "Наприклад 1-А" }
+              - label: Уроки (рядок = номер уроку)
+                name: rows
+                widget: list
+                fields:
+                  - { label: Понеділок, name: mon, widget: string, required: false }
+                  - { label: Вівторок, name: tue, widget: string, required: false }
+                  - { label: Середа, name: wed, widget: string, required: false }
+                  - { label: Четвер, name: thu, widget: string, required: false }
+                  - { label: П'ятниця, name: fri, widget: string, required: false }
+          - label: Розклад дзвінків
+            name: bells
+            widget: list
+            summary: "Урок {{fields.n}}"
+            fields:
+              - { label: Урок, name: n, widget: string }
+              - { label: 1 клас, name: first, widget: string }
+              - { label: 2–4 класи, name: others, widget: string }
+      - name: clubs
+        label: Гуртки
+        file: src/_data/clubs.json
+        fields:
+          - label: Гуртки
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Назва, name: name, widget: string }
+              - { label: Для кого, name: who, widget: string }
+              - { label: Коли, name: when, widget: string }
+              - { label: Керівник, name: teacher, widget: string }
+
+  # ---------- Люди ----------
+  - name: people
+    label: Адміністрація і колектив
+    files:
+      - name: staff
+        label: Працівники школи
+        file: src/_data/staff.json
+        fields:
+          - label: Адміністрація
+            name: admin
+            widget: list
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { label: ПІБ, name: name, widget: string }
+              - { label: Посада, name: role, widget: string }
+              - { label: Години прийому, name: hours, widget: string, required: false }
+              - { label: Фото, name: photo, widget: image, required: false }
+          - label: Педагогічний колектив
+            name: team
+            widget: list
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { label: ПІБ, name: name, widget: string }
+              - { label: Посада, name: role, widget: string }
+              - { label: Категорія, name: category, widget: string, required: false }
+              - { label: Фото, name: photo, widget: image, required: false }
+          - label: Психолог
+            name: psychologist
+            widget: object
+            fields:
+              - { label: ПІБ, name: name, widget: string }
+              - { label: Години консультацій, name: hours, widget: string }
+              - { label: Кабінет, name: room, widget: string, required: false }
+              - { label: Фото, name: photo, widget: image, required: false }
+
+  # ---------- Тексти сторінок ----------
+  - name: texts
+    label: Тексти сторінок
+    files:
+      - name: texts
+        label: Тексти розділів
+        file: src/_data/texts.json
+        fields:
+          - { label: "Про школу › Візитка", name: vizytka, widget: markdown }
+          - { label: "Освітній процес › Освітня програма", name: program, widget: markdown }
+          - { label: "Освітній процес › Інклюзивна освіта", name: inclusive, widget: markdown }
+          - { label: "Батькам › Вступ: вступний текст", name: admission, widget: markdown }
+          - { label: "Батькам › Вступ: документи", name: admissionDocs, widget: markdown }
+          - { label: "Батькам › Харчування", name: food, widget: markdown }
+          - { label: "Батькам › Група подовженого дня", name: gpd, widget: markdown }
+          - { label: "Батькам › Поради", name: tips, widget: markdown }
+          - { label: "Безпека › Укриття", name: shelter, widget: markdown }
+          - { label: "Безпека › Пункт незламності", name: point, widget: markdown }
+          - { label: "Безпека › Психолог", name: psych, widget: markdown }
+          - { label: "Безпека › Булінг", name: bullying, widget: markdown }
+      - name: faq
+        label: Часті запитання
+        file: src/_data/faq.json
+        fields:
+          - label: Запитання
+            name: items
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Запитання, name: q, widget: string }
+              - { label: Відповідь, name: a, widget: markdown }
+      - name: achievements
+        label: Досягнення
+        file: src/_data/achievements.json
+        fields:
+          - label: Досягнення
+            name: items
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            fields:
+              - { label: Рік, name: year, widget: string }
+              - { label: Назва, name: title, widget: string }
+              - { label: Опис, name: text, widget: text }
+      - name: gallery
+        label: Фотогалерея
+        file: src/_data/gallery.json
+        fields:
+          - label: Фото
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Підпис, name: title, widget: string }
+              - { label: Фото, name: image, widget: image }
+
+  # ---------- Налаштування ----------
+  - name: settings
+    label: Налаштування сайту
+    files:
+      - name: site
+        label: Контакти, головна, кількість учнів
+        file: src/_data/site.json
+        fields:
+          - { label: Коротка назва, name: name, widget: string }
+          - { label: Район, name: district, widget: string }
+          - { label: Повна назва, name: fullName, widget: string }
+          - { label: Адреса сайту, name: url, widget: string }
+          - { label: Адреса (коротко), name: address, widget: string }
+          - { label: Адреса (повністю), name: addressFull, widget: string }
+          - { label: Телефон, name: phone, widget: string }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Години роботи, name: hours, widget: string }
+          - { label: Як дістатися, name: transport, widget: string }
+          - { label: Посилання на карту, name: mapUrl, widget: string }
+          - label: Соцмережі
+            name: socials
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Назва, name: name, widget: string }
+              - { label: Посилання, name: url, widget: string, required: false, hint: "Порожнє посилання не показується" }
+          - { label: Показувати плашку «Тестова версія», name: demoBanner, widget: boolean }
+          - { label: Головна › надпис над заголовком, name: heroKicker, widget: string }
+          - { label: Головна › заголовок, name: heroTitle, widget: string }
+          - { label: Головна › підзаголовок, name: heroLead, widget: text }
+          - { label: Головна › фото будівлі, name: heroImage, widget: image, required: false }
+          - label: Головна › попередження
+            name: alert
+            widget: object
+            fields:
+              - { label: Показувати, name: show, widget: boolean }
+              - { label: Жирний початок, name: title, widget: string }
+              - { label: Текст, name: text, widget: text }
+          - label: Головна › банер під плашками
+            name: banner
+            widget: object
+            fields:
+              - { label: Заголовок, name: title, widget: string }
+              - { label: Текст, name: text, widget: string }
+          - label: Кількість учнів
+            name: pupils
+            widget: object
+            fields:
+              - { label: Навчальний рік, name: year, widget: string }
+              - { label: Усього учнів, name: total, widget: string }
+              - label: По паралелях
+                name: grades
+                widget: list
+                summary: "{{fields.grade}}: {{fields.pupils}}"
+                fields:
+                  - { label: Паралель, name: grade, widget: string }
+                  - { label: Учнів, name: pupils, widget: string }
+                  - { label: Класів, name: classes, widget: string }
+          - label: Візитка › факти
+            name: facts
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Назва, name: label, widget: string }
+              - { label: Значення, name: value, widget: string }
+          - label: Корисні посилання у футері
+            name: links
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Назва, name: title, widget: string }
+              - { label: Посилання, name: url, widget: string }

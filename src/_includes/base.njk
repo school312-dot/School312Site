@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if title and title != site.name %}{{ title }} · {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description or site.heroLead }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description or site.heroLead }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+{% include "icons.svg" %}
+{% if site.demoBanner %}<div class="demo-bar"><div class="wrap"><span><b>Тестова версія сайту.</b> Частина даних ще уточнюється.</span></div></div>{% endif %}
+
+<div class="topbar"><div class="wrap">
+  <span><svg><use href="#i-pin"/></svg>{{ site.address }}</span>
+  <span><svg><use href="#i-phone"/></svg>{{ site.phone }}</span>
+  <span><svg><use href="#i-mail"/></svg>{{ site.email }}</span>
+  <span class="sp">{% for s in site.socials %}{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endif %}{% endfor %}</span>
+</div></div>
+
+{% set nav = [
+  { title: "Про школу", url: "/pro-shkolu/", sub: [["Новини школи","/novyny/"],["Візитка школи","/pro-shkolu/#vizytka"],["Адміністрація","/pro-shkolu/#administratsiia"],["Педагогічний колектив","/pro-shkolu/#kolektyv"],["Наші досягнення","/pro-shkolu/#dosiahnennia"],["Фотогалерея","/pro-shkolu/#fotohalereia"]] },
+  { title: "Освітній процес", url: "/osvitnij-proces/", sub: [["Розклад уроків","/osvitnij-proces/#rozklad"],["Розклад дзвінків","/osvitnij-proces/#dzvinky"],["Освітня програма","/osvitnij-proces/#programa"],["Інклюзивна освіта","/osvitnij-proces/#inkliuziia"],["Гуртки та позашкілля","/osvitnij-proces/#hurtky"]] },
+  { title: "Батькам", url: "/batkam/", sub: [["Вступ до 1 класу","/batkam/#vstup"],["Харчування","/batkam/#kharchuvannia"],["Група подовженого дня","/batkam/#hpd"],["Поради батькам","/batkam/#porady"],["Часті запитання","/batkam/#faq"]] },
+  { title: "Безпека і підтримка", url: "/bezpeka/", sub: [["Безпечне укриття","/bezpeka/#ukryttia"],["Пункт незламності","/bezpeka/#punkt"],["Кабінет психолога","/bezpeka/#psykholoh"],["Протидія булінгу","/bezpeka/#bulinh"]] },
+  { title: "Прозорість", url: "/prozorist/", sub: [["Інформація за ст. 30 ЗУ «Про освіту»","/prozorist/#st30"],["Установчі документи","/prozorist/#ustanovchi"],["Звіти","/prozorist/#zvity"],["Фінансова звітність","/prozorist/#finansy"]] },
+  { title: "Контакти", url: "/kontakty/", sub: [["Адреса та як дістатися","/kontakty/#adresa"],["Звернення громадян","/kontakty/#zvernennia"]] }
+] %}
+<header class="site" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="var(--band)"/>
+        <g fill="var(--leaf)" transform="translate(12 6) scale(.76)"><use href="#leaf"/></g>
+        <circle cx="50" cy="74" r="15" fill="var(--chestnut)"/>
+        <text x="50" y="79" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="14" fill="#fff">312</text>
+      </svg>
+      <div><b>{{ site.name }}</b><span>{{ site.district }}</span></div>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg><span>Меню</span></button>
+    <nav class="main" id="nav" aria-label="Головне меню">
+      <ul>
+        {% for item in nav %}
+        <li><button class="top" aria-expanded="false"{% if section == item.url %} aria-current="page"{% endif %}>{{ item.title }}<svg><use href="#i-down"/></svg></button>
+          <ul class="sub">{% for s in item.sub %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>{% endfor %}</ul></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Корисні посилання</h4>
+        <ul>{% for l in site.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title }}</a></li>{% endfor %}
+          <li><a href="/bezpeka/#ukryttia">Безпечне укриття</a></li><li><a href="/novyny/">Усі новини</a></li></ul>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <div class="contact-line"><svg><use href="#i-pin"/></svg><span>{{ site.addressFull }}</span></div>
+        <div class="contact-line"><svg><use href="#i-phone"/></svg><span>{{ site.phone }}</span></div>
+        <div class="contact-line"><svg><use href="#i-mail"/></svg><span>{{ site.email }}</span></div>
+        <div class="contact-line"><svg><use href="#i-clock"/></svg><span>{{ site.hours }}</span></div>
+      </div>
+      <div>
+        <h4>Ми в соцмережах</h4>
+        <div class="socials">{% for s in site.socials %}{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endif %}{% endfor %}</div>
+        <a class="map" href="{{ site.mapUrl }}" target="_blank" rel="noopener">Відкрити на карті</a>
+      </div>
+    </div>
+    <div class="copy"><span>© {{ year }} {{ site.fullName }}</span></div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
