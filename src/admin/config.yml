@@ -16,14 +16,15 @@ backend:
 local_backend: true
 
 locale: uk
-site_url: https://school312.kiev.ua
-display_url: https://school312.kiev.ua
+site_url: https://school312.kyiv.ua
+display_url: https://school312.kyiv.ua
 logo_url: /assets/logo.svg
 media_folder: src/uploads
 public_folder: /uploads
 slug:
-  encoding: ascii
-  clean_accents: true
+  # unicode: назви файлів зберігають українські літери (ascii їх викидав, і назва ставала порожньою)
+  encoding: unicode
+  clean_accents: false
 
 collections:
   # ---------- Новини ----------
