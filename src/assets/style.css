@@ -371,3 +371,19 @@ nav.main button.top[aria-current] { color: var(--green); box-shadow: inset 0 -3p
 .gph, .photo, .thumb { overflow: hidden; }
 .person .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .person .avatar { overflow: hidden; }
+
+/* ---------- Більші фото (09.12.2026) ---------- */
+/* Колектив: фото на всю ширину картки (і порожня рамка такого ж розміру, якщо фото ще немає) */
+.person .avatar { width: 100%; height: auto; aspect-ratio: 4 / 5; margin-bottom: 12px; }
+.person .avatar svg { width: 56px; height: 56px; opacity: .6; }
+.person .avatar img { object-position: center 25%; }
+/* Новини на головній: більша мініатюра */
+.news-item { grid-template-columns: 160px 1fr; column-gap: 20px; }
+.thumb { width: 160px; aspect-ratio: 4 / 3; }
+@media (max-width: 560px) {
+  .person .avatar { width: 100%; height: auto; }
+}
+@media (max-width: 520px) {
+  .news-item { grid-template-columns: 112px 1fr; column-gap: 12px; }
+  .thumb { width: 112px; }
+}
