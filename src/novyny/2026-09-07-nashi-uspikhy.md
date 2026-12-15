@@ -1,6 +1,6 @@
 ---
 title: День хустки
-date: 2026-11-10
+date: 2026-12-10
 category: Життя школи
 image: /uploads/хустка.jpg
 summary: Цінуємо рідне...
